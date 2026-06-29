@@ -1,65 +1,121 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useCallback, useMemo } from 'react';
+import { StudioHeader } from '@/components/studio/studio-header';
+import { StudioHero } from '@/components/studio/studio-hero';
+import { StudioFooter } from '@/components/studio/studio-footer';
+import { PromptGenerator } from '@/components/studio/prompt-generator';
+import { ImageAnalyzer } from '@/components/studio/image-analyzer';
+import { CameraSimulator } from '@/components/studio/camera-simulator';
+import { LightingDirector } from '@/components/studio/lighting-director';
+import { PoseDirector } from '@/components/studio/pose-director';
+import { PromptOptimizer } from '@/components/studio/prompt-optimizer';
+import { PromptPreview } from '@/components/studio/prompt-preview';
+import { generatePrompt, generateVariations } from '@/lib/studio/prompt-engine';
+import { generateNegativePrompt } from '@/lib/studio/negative-prompt';
+import { defaultConfig } from '@/lib/studio/data';
+import type { StudioConfig, HistoryEntry, ImageAnalysis } from '@/lib/studio/types';
 
 export default function Home() {
+  const [config, setConfig] = useState<StudioConfig>({ ...defaultConfig });
+  const [optimizedPrompt, setOptimizedPrompt] = useState<string | null>(null);
+  const [aiVariations, setAiVariations] = useState<string[]>([]);
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+
+  const updateConfig = useCallback((partial: Partial<StudioConfig>) => {
+    setConfig((prev) => {
+      const next = { ...prev, ...partial };
+      if (partial.gender) {
+        const genderStyles = next.gender === 'female'
+          ? ['exec-woman', 'ceo-luxury-w', 'entrepreneur-w', 'linkedin-pro-w', 'doctor-w', 'lawyer-w', 'creative-w', 'professor-w', 'financial-w', 'tech-w', 'bw-w', 'magazine-w', 'outdoor-w', 'cinematic-w', 'minimal-w', 'author-w', 'coach-w', 'luxury-w', 'mature-w', 'futuristic-w']
+          : ['exec-corporate', 'ceo-luxury', 'entrepreneur-startup', 'linkedin-pro-m', 'doctor-m', 'lawyer-m', 'creative-director', 'professor-m', 'financial-m', 'tech-founder-m', 'bw-m', 'magazine-m', 'outdoor-m', 'cinematic-m', 'minimal-m', 'author-m', 'speaker-m', 'luxury-entrepreneur-m', 'mature-m', 'futuristic-m'];
+        if (!genderStyles.includes(next.styleId)) {
+          next.styleId = genderStyles[0];
+        }
+      }
+      return next;
+    });
+    setOptimizedPrompt(null);
+    setAiVariations([]);
+  }, []);
+
+  const basePrompt = useMemo(() => generatePrompt(config), [config]);
+  const negativePrompt = useMemo(() => generateNegativePrompt(config), [config]);
+  const deterministicVariations = useMemo(() => generateVariations(config), [config]);
+
+  const activePrompt = optimizedPrompt || basePrompt;
+  const allVariations = [...deterministicVariations, ...aiVariations];
+
+  const handleSaveToHistory = useCallback(() => {
+    const entry: HistoryEntry = {
+      id: crypto.randomUUID(),
+      prompt: activePrompt,
+      negativePrompt,
+      config: { ...config },
+      timestamp: new Date().toISOString(),
+    };
+    setHistory((prev) => [entry, ...prev].slice(0, 50));
+  }, [activePrompt, negativePrompt, config]);
+
+  const handleLoadFromHistory = useCallback((entry: HistoryEntry) => {
+    setConfig(entry.config);
+    setOptimizedPrompt(null);
+    setAiVariations([]);
+  }, []);
+
+  const handleDeleteFromHistory = useCallback((id: string) => {
+    setHistory((prev) => prev.filter((e) => e.id !== id));
+  }, []);
+
+  const handleClearHistory = useCallback(() => {
+    setHistory([]);
+  }, []);
+
+  const handleAnalysisComplete = useCallback((analysis: ImageAnalysis) => {
+    updateConfig({
+      preserveIdentity: true,
+      referenceSummary: analysis.summary,
+    });
+  }, [updateConfig]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+    <div className="min-h-screen flex flex-col">
+      <StudioHeader />
+      <main className="flex-1">
+        <StudioHero />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6">
+            <div className="space-y-4">
+              <PromptGenerator config={config} updateConfig={updateConfig} />
+              <ImageAnalyzer onAnalysisComplete={handleAnalysisComplete} />
+              <CameraSimulator config={config} updateConfig={updateConfig} />
+              <LightingDirector config={config} updateConfig={updateConfig} />
+              <PoseDirector config={config} updateConfig={updateConfig} />
+              <PromptOptimizer
+                config={config}
+                optimizedPrompt={optimizedPrompt}
+                setOptimizedPrompt={setOptimizedPrompt}
+              />
+            </div>
+
+            <div className="lg:sticky lg:top-20 lg:self-start">
+              <PromptPreview
+                prompt={activePrompt}
+                negativePrompt={negativePrompt}
+                variations={allVariations}
+                history={history}
+                onSave={handleSaveToHistory}
+                onLoadHistory={handleLoadFromHistory}
+                onDeleteHistory={handleDeleteFromHistory}
+                onClearHistory={handleClearHistory}
+                onGenerateAiVariations={setAiVariations}
+              />
+            </div>
+          </div>
         </div>
       </main>
+      <StudioFooter />
     </div>
   );
 }
