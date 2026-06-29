@@ -17,48 +17,75 @@ const categories = [
 ];
 
 export function LightingDirector({ config, updateConfig }: Props) {
+  const selectedLighting = lightingSetups.find((l) => l.id === config.lighting);
+
   return (
     <motion.div
       id="lighting-director"
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="studio-card rounded-xl p-4 scroll-mt-20"
+      className="module-card rounded-xl p-6 scroll-mt-20 border border-[#1a1a1a]"
     >
-      <div className="flex items-center gap-2 mb-3">
-        <div className="w-8 h-8 rounded-lg bg-[#d4a017]/10 flex items-center justify-center">
-          <Sun className="w-4 h-4 text-[#d4a017]" />
+      {/* Header */}
+      <div className="flex items-start gap-4 mb-5">
+        <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#f5a623]/10 text-[#f5a623] font-bold text-xs font-mono shrink-0">
+          04
+        </span>
+        <div className="min-w-0">
+          <h3 className="text-base font-bold text-white leading-tight">Director de Iluminación IA</h3>
+          <p className="text-xs text-white/30 mt-1 leading-relaxed">
+            Elige el setup de luz que mejor cuente tu historia visual.
+          </p>
         </div>
-        <h3 className="text-sm font-semibold text-white/90">Módulo 4 · Lighting Director AI</h3>
       </div>
 
       {categories.map((cat) => {
         const setups = lightingSetups.filter((l) => l.category === cat.id);
         return (
-          <div key={cat.id} className="mb-3">
-            <label className="text-[10px] text-white/40 uppercase tracking-wider mb-2 block">
-              {cat.icon} {cat.label}
+          <div key={cat.id} className="mb-5 last:mb-0">
+            <label className="text-[10px] text-white/30 uppercase tracking-wider mb-2.5 block font-semibold">
+              {cat.icon} {cat.label} ({setups.length})
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {setups.map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => updateConfig({ lighting: s.id })}
-                  className={`option-chip glass rounded-lg px-3 py-2 text-left ${config.lighting === s.id ? 'selected' : ''}`}
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm">{s.icon}</span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-white/80">{s.name}</p>
-                      <p className="text-[10px] text-white/30 truncate">{s.description}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {setups.map((s) => {
+                const isSelected = config.lighting === s.id;
+                return (
+                  <button
+                    key={s.id}
+                    onClick={() => updateConfig({ lighting: s.id })}
+                    className={`option-chip rounded-lg p-3.5 text-left border flex flex-col justify-between h-32 ${isSelected ? 'border-[#f5a623] bg-[#f5a623]/5' : 'border-transparent'}`}
+                  >
+                    <div className="min-w-0 w-full">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <span className="text-base shrink-0">{s.icon}</span>
+                        <p className="text-xs font-bold text-white truncate">{s.name}</p>
+                      </div>
+                      <p className="text-[10px] text-white/35 leading-normal line-clamp-2">{s.description}</p>
                     </div>
-                  </div>
-                </button>
-              ))}
+
+                    <div className="bg-black/25 rounded px-2 py-1 text-[8px] font-mono text-white/45 truncate w-full mt-2 border border-white/5">
+                      {s.promptEn}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         );
       })}
+
+      {/* Selected Lighting Info Panel */}
+      {selectedLighting && (
+        <div className="bg-[#1e1e1e] rounded-lg p-3.5 mt-5 border border-[#2a2a2a]/40 flex flex-col gap-1.5">
+          <div className="flex items-center gap-2">
+            <span className="text-base">{selectedLighting.icon}</span>
+            <span className="text-[10px] text-white/30 uppercase tracking-wider font-semibold">Preview de iluminación activa</span>
+          </div>
+          <p className="text-xs font-bold text-white">{selectedLighting.name}</p>
+          <p className="text-[11px] text-[#f5a623]/80 font-mono italic leading-relaxed mt-0.5">{selectedLighting.promptEn}</p>
+        </div>
+      )}
     </motion.div>
   );
 }

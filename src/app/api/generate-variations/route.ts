@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     if (jsonMatch) {
       variations = JSON.parse(jsonMatch[0]);
     } else {
-      const lines = content.split('\n').filter((l) => l.trim().length > 20);
+      const lines = content.split('\n').filter((l: string) => l.trim().length > 20);
       variations = lines.slice(0, 3);
     }
 

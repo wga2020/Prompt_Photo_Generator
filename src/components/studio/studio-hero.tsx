@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Camera, Image, Scan, Download } from 'lucide-react';
+import { Camera, Image, Scan, Aperture } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function StudioHero() {
@@ -10,31 +10,23 @@ export function StudioHero() {
   };
 
   return (
-    <section className="relative pt-12 pb-8 px-4">
-      <div className="max-w-4xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-6"
-        >
-          <Camera className="w-4 h-4 text-[#d4a017]" />
-          <span className="text-xs text-white/60">Asistente IA de Fotografía Profesional</span>
-        </motion.div>
-
+    <section className="py-10 px-4">
+      <div className="max-w-3xl mx-auto text-center">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-3xl sm:text-5xl lg:text-6xl font-bold gradient-text mb-4 leading-tight tracking-tight"
+          className="text-3xl sm:text-5xl font-bold mb-4 leading-tight tracking-tight"
         >
-          Director fotográfico<br />impulsado por IA
+          <span className="text-white">Director fotográfico</span>
+          <br />
+          <span className="gradient-text">impulsado por IA</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-sm sm:text-base text-white/50 max-w-xl mx-auto mb-8 leading-relaxed"
+          transition={{ delay: 0.1 }}
+          className="text-sm text-white/40 max-w-xl mx-auto mb-8 leading-relaxed"
         >
           Convierte cualquier idea o imagen de referencia en una sesión fotográfica profesional.
           Composición, luz, color, cámara, lente y estilo comercial.
@@ -43,12 +35,12 @@ export function StudioHero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.2 }}
           className="flex flex-col sm:flex-row gap-3 justify-center mb-10"
         >
           <Button
             onClick={() => scrollToModule('prompt-generator')}
-            className="bg-gradient-to-r from-[#d4a017] to-[#f0c040] text-[#1a1a22] font-semibold px-6 py-3 rounded-xl hover:opacity-90 glow-amber"
+            className="bg-[#f5a623] text-[#0a0a0a] font-semibold px-6 py-3 rounded-lg hover:bg-[#ffb84d] glow-gold"
           >
             <Camera className="w-4 h-4 mr-2" />
             Crear fotografía profesional
@@ -56,7 +48,7 @@ export function StudioHero() {
           <Button
             onClick={() => scrollToModule('image-analyzer')}
             variant="outline"
-            className="glass border-white/10 text-white/70 hover:text-white hover:bg-white/5 px-6 py-3 rounded-xl"
+            className="border-[#2a2a2a] text-white/60 hover:text-white hover:bg-white/5 px-6 py-3 rounded-lg"
           >
             <Image className="w-4 h-4 mr-2" />
             Analizar imagen de referencia
@@ -66,19 +58,19 @@ export function StudioHero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="grid grid-cols-4 gap-3 max-w-2xl mx-auto"
+          transition={{ delay: 0.3 }}
+          className="grid grid-cols-4 gap-4 max-w-xl mx-auto"
         >
           {[
-            { value: '40', label: 'Estilos', icon: Camera },
-            { value: '5', label: 'Cámaras', icon: Scan },
-            { value: '10', label: 'Luces', icon: Image },
-            { value: '6', label: 'Plataformas', icon: Download },
+            { value: '40', label: 'estilos', icon: Camera },
+            { value: '5', label: 'cámaras', icon: Aperture },
+            { value: '10', label: 'luces', icon: Scan },
+            { value: '6', label: 'plataformas', icon: Image },
           ].map((stat) => (
-            <div key={stat.label} className="glass rounded-xl p-3 text-center">
-              <stat.icon className="w-4 h-4 text-[#d4a017] mx-auto mb-1" />
-              <p className="text-xl font-bold text-[#f0c040]">{stat.value}</p>
-              <p className="text-[10px] text-white/40 uppercase tracking-wider">{stat.label}</p>
+            <div key={stat.label} className="text-center">
+              <stat.icon className="w-4 h-4 text-white/15 mx-auto mb-1" />
+              <p className="text-2xl font-bold text-[#f5a623]">{stat.value}</p>
+              <p className="text-[10px] text-white/30 uppercase tracking-wider">{stat.label}</p>
             </div>
           ))}
         </motion.div>

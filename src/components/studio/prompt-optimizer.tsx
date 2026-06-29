@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Wand2, Loader2, Copy, Check, RotateCcw } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Wand2, Loader2, Copy, Check, RotateCcw, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
@@ -60,74 +60,123 @@ export function PromptOptimizer({ config, optimizedPrompt, setOptimizedPrompt }:
       navigator.clipboard.writeText(optimizedPrompt);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-      toast.success('Prompt copiado al portapapeles');
+      toast.success('Copiado');
     }
   };
 
   return (
     <motion.div
       id="prompt-optimizer"
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="studio-card rounded-xl p-4 scroll-mt-20"
+      className="module-card rounded-xl p-6 scroll-mt-20 border border-[#1a1a1a]"
     >
-      <div className="flex items-center gap-2 mb-3">
-        <div className="w-8 h-8 rounded-lg bg-[#d4a017]/10 flex items-center justify-center">
-          <Wand2 className="w-4 h-4 text-[#d4a017]" />
+      {/* Header */}
+      <div className="flex items-start gap-4 mb-5">
+        <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#f5a623]/10 text-[#f5a623] font-bold text-xs font-mono shrink-0">
+          06
+        </span>
+        <div className="min-w-0">
+          <h3 className="text-base font-bold text-white leading-tight">Optimizador de Prompts IA</h3>
+          <p className="text-xs text-white/30 mt-1 leading-relaxed">
+            Convierte una idea simple en un prompt profesional ultra-detallado.
+          </p>
         </div>
-        <h3 className="text-sm font-semibold text-white/90">Módulo 6 · Prompt Optimizer</h3>
       </div>
 
-      <Textarea
-        value={basicPrompt}
-        onChange={(e) => setBasicPrompt(e.target.value)}
-        placeholder="Escribe un prompt básico, ej: hombre profesional oficina..."
-        className="glass bg-black/10 border-white/10 text-white/90 placeholder:text-white/25 min-h-[80px] resize-none text-sm rounded-xl focus:border-[#d4a017]/30"
-      />
-
-      <div className="flex flex-wrap gap-1.5 mt-2">
-        {examples.map((ex) => (
-          <button
-            key={ex}
-            onClick={() => setBasicPrompt(ex)}
-            className="glass rounded-full px-2.5 py-1 text-[10px] text-white/40 hover:text-white/70 hover:bg-white/5 transition-colors"
-          >
-            {ex}
-          </button>
-        ))}
-      </div>
-
-      <Button
-        onClick={handleOptimize}
-        disabled={!basicPrompt.trim() || loading}
-        className="w-full mt-3 bg-gradient-to-r from-[#d4a017] to-[#f0c040] text-[#1a1a22] font-medium py-2 rounded-xl hover:opacity-90 disabled:opacity-40"
-      >
-        {loading ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Optimizando...</> : <><Wand2 className="w-4 h-4 mr-2" /> Optimizar con IA</>}
-      </Button>
-
-      {optimizedPrompt && (
-        <div className="mt-3 glass rounded-xl p-3 border border-[#d4a017]/20">
-          <div className="flex items-center justify-between mb-2">
-            <p className="text-[10px] text-white/40 uppercase tracking-wider">Prompt optimizado</p>
-            <div className="flex gap-1">
-              <button
-                onClick={handleCopy}
-                className="w-6 h-6 rounded-md glass flex items-center justify-center text-white/40 hover:text-[#f0c040]"
-              >
-                {copied ? <Check className="w-3 h-3 text-green-400" /> : <Copy className="w-3 h-3" />}
-              </button>
-              <button
-                onClick={() => setOptimizedPrompt(null)}
-                className="w-6 h-6 rounded-md glass flex items-center justify-center text-white/40 hover:text-red-400"
-              >
-                <RotateCcw className="w-3 h-3" />
-              </button>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* Left Column: Input and options */}
+        <div className="flex flex-col h-full justify-between gap-3">
+          <div>
+            <label className="text-[10px] text-white/30 uppercase tracking-wider mb-2 block font-semibold">Prompt básico</label>
+            <Textarea
+              value={basicPrompt}
+              onChange={(e) => setBasicPrompt(e.target.value)}
+              placeholder="Ej: hombre profesional oficina; mujer CEO con traje elegante; retrato editorial en blanco y negro..."
+              className="bg-[#1e1e1e] border-[#2a2a2a] text-white/80 placeholder:text-white/20 min-h-[100px] resize-none text-xs rounded-lg focus:border-[#f5a623]/40"
+            />
+            <div className="flex flex-wrap gap-1.5 mt-2.5">
+              {examples.map((ex) => (
+                <button
+                  key={ex}
+                  onClick={() => setBasicPrompt(ex)}
+                  className="bg-[#1e1e1e] border border-transparent hover:border-[#2a2a2a] rounded-full px-2.5 py-1 text-[10px] text-white/40 hover:text-[#f5a623] transition-colors"
+                >
+                  {ex}
+                </button>
+              ))}
             </div>
           </div>
-          <p className="text-[11px] text-[#f0c040]/80 font-mono leading-relaxed">{optimizedPrompt}</p>
+
+          <Button
+            onClick={handleOptimize}
+            disabled={!basicPrompt.trim() || loading}
+            className="w-full bg-[#f5a623] text-[#0a0a0a] font-semibold py-2.5 rounded-lg hover:bg-[#ffb84d] disabled:opacity-40 shadow-md"
+          >
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                Optimizando...
+              </>
+            ) : (
+              <>
+                <Wand2 className="w-4 h-4 mr-2" />
+                Optimizar con IA
+              </>
+            )}
+          </Button>
         </div>
-      )}
+
+        {/* Right Column: Output result */}
+        <div>
+          <label className="text-[10px] text-white/30 uppercase tracking-wider mb-2 block font-semibold">Prompt optimizado</label>
+          <div className="bg-[#1e1e1e] border border-[#2a2a2a] rounded-xl p-4 min-h-[180px] h-full flex flex-col justify-center relative overflow-hidden">
+            <AnimatePresence mode="wait">
+              {optimizedPrompt ? (
+                <div className="h-full flex flex-col justify-between gap-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[9px] text-[#f5a623] font-bold uppercase tracking-wider">Listo</span>
+                    <div className="flex gap-1.5">
+                      <button
+                        onClick={handleCopy}
+                        className="w-7 h-7 rounded-md bg-[#0a0a0a] border border-[#2a2a2a] hover:border-[#f5a623]/30 flex items-center justify-center text-white/40 hover:text-[#f5a623] transition-colors"
+                      >
+                        {copied ? <Check className="w-3.5 h-3.5 text-[#f5a623]" /> : <Copy className="w-3.5 h-3.5" />}
+                      </button>
+                      <button
+                        onClick={() => setOptimizedPrompt(null)}
+                        className="w-7 h-7 rounded-md bg-[#0a0a0a] border border-[#2a2a2a] hover:border-red-400/30 flex items-center justify-center text-white/40 hover:text-red-400 transition-colors"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-[#f5a623]/80 font-mono leading-relaxed">{optimizedPrompt}</p>
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  {loading ? (
+                    <div className="relative w-12 h-12 mx-auto mb-3">
+                      <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#f5a623]/30 animate-spin" />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <Wand2 className="w-5 h-5 text-[#f5a623]" />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="w-12 h-12 rounded-full border border-dashed border-white/5 flex items-center justify-center mx-auto mb-3">
+                      <Sparkles className="w-5 h-5 text-white/10" />
+                    </div>
+                  )}
+                  <p className="text-xs text-white/40">
+                    {loading ? 'Mejorando tu prompt...' : 'El prompt optimizado aparecerá aquí.'}
+                  </p>
+                </div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
     </motion.div>
   );
 }

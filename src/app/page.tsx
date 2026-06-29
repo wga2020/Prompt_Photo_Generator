@@ -84,9 +84,9 @@ export default function Home() {
       <main className="flex-1">
         <StudioHero />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6">
-            <div className="space-y-4">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6">
+            <div className="space-y-6">
               <PromptGenerator config={config} updateConfig={updateConfig} />
               <ImageAnalyzer onAnalysisComplete={handleAnalysisComplete} />
               <CameraSimulator config={config} updateConfig={updateConfig} />

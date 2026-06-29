@@ -4,20 +4,15 @@ import { Camera } from 'lucide-react';
 
 export function StudioFooter() {
   return (
-    <footer className="mt-12 border-t border-white/5 py-6 px-4">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+    <footer className="border-t border-[#1a1a1a] py-5 px-4 mt-8">
+      <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#d4a017] to-[#f0c040] flex items-center justify-center">
-            <Camera className="w-4 h-4 text-[#1a1a22]" />
+          <div className="w-6 h-6 rounded-md bg-[#f5a623] flex items-center justify-center">
+            <Camera className="w-3.5 h-3.5 text-[#0a0a0a]" />
           </div>
-          <div>
-            <p className="text-xs font-semibold gradient-text leading-tight">PROMPT PHOTO GENERATOR</p>
-            <p className="text-[10px] text-white/30 leading-tight">Photography AI Assistant</p>
-          </div>
+          <p className="text-xs text-white/30">AI<span className="text-[#f5a623]">·</span>PHOTO STUDIO</p>
         </div>
-        <p className="text-[10px] text-white/30">
-          © 2026 · Creative AI / Prompt Engineering / Photography AI
-        </p>
+        <p className="text-[10px] text-white/20">© 2026 · Photography AI Assistant · Prompt Engineering</p>
       </div>
     </footer>
   );
