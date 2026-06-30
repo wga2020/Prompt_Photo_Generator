@@ -45,6 +45,7 @@ export default function Home() {
 
   const activePrompt = optimizedPrompt || basePrompt;
   const allVariations = [...deterministicVariations, ...aiVariations];
+  const hasSelections = !!(config.photoType || config.styleId || config.camera || config.lighting || config.pose);
 
   const handleSaveToHistory = useCallback(() => {
     const entry: HistoryEntry = {
@@ -105,6 +106,7 @@ export default function Home() {
                 negativePrompt={negativePrompt}
                 variations={allVariations}
                 history={history}
+                hasSelections={hasSelections}
                 onSave={handleSaveToHistory}
                 onLoadHistory={handleLoadFromHistory}
                 onDeleteHistory={handleDeleteFromHistory}

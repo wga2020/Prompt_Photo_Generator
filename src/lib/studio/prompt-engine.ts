@@ -2,6 +2,12 @@ import { ageRanges, styles, environments, expressions, moods, qualities, cameras
 import type { StudioConfig } from './types';
 
 export function generatePrompt(config: StudioConfig): string {
+  const hasSelections = config.photoType || config.styleId || config.camera || config.lighting || config.pose;
+
+  if (!hasSelections) {
+    return 'Selecciona opciones en los módulos para generar tu prompt profesional.';
+  }
+
   const style = styles.find((s) => s.id === config.styleId);
   const ageRange = ageRanges.find((a) => a.id === config.ageRange);
   const env = environments.find((e) => e.id === config.environment);

@@ -13,6 +13,7 @@ interface Props {
   negativePrompt: string;
   variations: string[];
   history: HistoryEntry[];
+  hasSelections: boolean;
   onSave: () => void;
   onLoadHistory: (entry: HistoryEntry) => void;
   onDeleteHistory: (id: string) => void;
@@ -29,7 +30,7 @@ const tabs = [
 ];
 
 export function PromptPreview({
-  prompt, negativePrompt, variations, history,
+  prompt, negativePrompt, variations, history, hasSelections,
   onSave, onLoadHistory, onDeleteHistory, onClearHistory, onGenerateAiVariations,
 }: Props) {
   const [activeTab, setActiveTab] = useState('prompt');
@@ -89,25 +90,25 @@ export function PromptPreview({
         {activeTab === 'prompt' && (
           <div>
             <ScrollArea className="h-[280px]">
-              <p className="text-[11px] text-white/80 font-mono leading-relaxed pr-2">{prompt}</p>
+              <p className={`text-[11px] font-mono leading-relaxed pr-2 ${hasSelections ? 'text-white/80' : 'text-white/30 italic'}`}>{prompt}</p>
             </ScrollArea>
             <div className="flex items-center gap-4 mt-3 mb-3 text-[9px] text-white/25 uppercase tracking-wider">
-              <span>PASOS: <span className="text-[#f5a623]">{promptWords}</span></span>
-              <span>CFG: <span className="text-[#f5a623]">7.5</span></span>
+              <span>PASOS: <span className="text-[#f5a623]">{hasSelections ? promptWords : '—'}</span></span>
+              <span>CFG: <span className="text-[#f5a623]">{hasSelections ? '7.5' : '—'}</span></span>
             </div>
             <div className="flex gap-2">
-              <button onClick={() => copy(prompt, 'prompt')} className="flex-1 bg-[#1e1e1e] rounded-lg py-2 text-xs text-white/50 hover:text-white hover:bg-[#2a2a2a] transition-colors inline-flex items-center justify-center gap-1.5">
+              <button onClick={() => hasSelections && copy(prompt, 'prompt')} disabled={!hasSelections} className="flex-1 bg-[#1e1e1e] rounded-lg py-2 text-xs text-white/50 hover:text-white hover:bg-[#2a2a2a] transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed">
                 {copied === 'prompt' ? <Check className="w-3.5 h-3.5 text-[#f5a623]" /> : <Copy className="w-3.5 h-3.5" />}
                 Copiar
               </button>
-              <button onClick={onSave} className="flex-1 bg-[#1e1e1e] rounded-lg py-2 text-xs text-white/50 hover:text-white hover:bg-[#2a2a2a] transition-colors inline-flex items-center justify-center gap-1.5">
+              <button onClick={() => hasSelections && onSave()} disabled={!hasSelections} className="flex-1 bg-[#1e1e1e] rounded-lg py-2 text-xs text-white/50 hover:text-white hover:bg-[#2a2a2a] transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed">
                 <Clock className="w-3.5 h-3.5" /> Guardar
               </button>
-              <button onClick={handleDownload} className="flex-1 bg-[#1e1e1e] rounded-lg py-2 text-xs text-white/50 hover:text-white hover:bg-[#2a2a2a] transition-colors inline-flex items-center justify-center gap-1.5">
+              <button onClick={() => hasSelections && handleDownload()} disabled={!hasSelections} className="flex-1 bg-[#1e1e1e] rounded-lg py-2 text-xs text-white/50 hover:text-white hover:bg-[#2a2a2a] transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed">
                 <Download className="w-3.5 h-3.5" /> .txt
               </button>
             </div>
-            <button className="w-full mt-2 bg-[#f5a623] text-[#0a0a0a] font-semibold rounded-lg py-2.5 text-xs hover:bg-[#ffb84d] transition-colors inline-flex items-center justify-center gap-1.5 glow-gold">
+            <button disabled={!hasSelections} className="w-full mt-2 bg-[#f5a623] text-[#0a0a0a] font-semibold rounded-lg py-2.5 text-xs hover:bg-[#ffb84d] transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-[#f5a623]">
               <Play className="w-3.5 h-3.5" />
               Generar
             </button>
