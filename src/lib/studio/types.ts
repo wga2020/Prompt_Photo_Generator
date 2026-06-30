@@ -117,7 +117,7 @@ export interface ImageAnalysis {
 
 export interface StudioConfig {
   photoType: string;
-  gender: 'male' | 'female' | 'neutral';
+  gender: '' | 'male' | 'female' | 'neutral';
   ageRange: string;
   profession: string;
   outfit: string;

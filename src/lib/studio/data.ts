@@ -185,7 +185,7 @@ export const styles: StudioStyle[] = [
 
 export const defaultConfig = {
   photoType: '',
-  gender: 'male' as const,
+  gender: '' as const,
   ageRange: '',
   profession: '',
   outfit: '',
