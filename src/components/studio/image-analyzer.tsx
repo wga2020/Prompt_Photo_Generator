@@ -11,7 +11,7 @@ import type { ImageAnalysis } from '@/lib/studio/types';
 import { ModuleHeader } from './module-header';
 
 interface Props {
-  onAnalysisComplete: (analysis: ImageAnalysis) => void;
+  onAnalysisComplete: (analysis: ImageAnalysis, preserve: boolean) => void;
 }
 
 export function ImageAnalyzer({ onAnalysisComplete }: Props) {
@@ -49,8 +49,8 @@ export function ImageAnalyzer({ onAnalysisComplete }: Props) {
         return;
       }
       setAnalysis(data.analysis);
-      setPreserveIdentity(true);
-      onAnalysisComplete(data.analysis);
+      setPreserveIdentity(false);
+      onAnalysisComplete(data.analysis, false);
       toast.success('Análisis facial completado');
     } catch {
       toast.error('Error de conexión');
@@ -193,8 +193,9 @@ export function ImageAnalyzer({ onAnalysisComplete }: Props) {
               id="preserve-id"
               checked={preserveIdentity}
               onCheckedChange={(c) => {
-                setPreserveIdentity(c === true);
-                if (c) onAnalysisComplete(analysis);
+                const checked = c === true;
+                setPreserveIdentity(checked);
+                onAnalysisComplete(analysis, checked);
               }}
               className="mt-0.5"
             />

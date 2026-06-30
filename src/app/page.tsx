@@ -71,9 +71,9 @@ export default function Home() {
     setHistory([]);
   }, []);
 
-  const handleAnalysisComplete = useCallback((analysis: ImageAnalysis) => {
+  const handleAnalysisComplete = useCallback((analysis: ImageAnalysis, preserve: boolean) => {
     updateConfig({
-      preserveIdentity: true,
+      preserveIdentity: preserve,
       referenceSummary: analysis.summary,
     });
   }, [updateConfig]);
