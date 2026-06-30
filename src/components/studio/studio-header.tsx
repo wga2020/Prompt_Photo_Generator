@@ -1,11 +1,14 @@
 'use client';
 
-import { Camera, Sparkles, Download, Code2 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { Camera, RotateCcw } from 'lucide-react';
 
 export function StudioHeader() {
   const scrollToModule = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const resetApp = () => {
+    window.location.reload();
   };
 
   return (
@@ -40,16 +43,13 @@ export function StudioHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-[#f5a623] transition-colors">
-            <Download className="w-4 h-4" />
+          <button
+            onClick={resetApp}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1e1e1e] text-white/60 hover:text-[#f5a623] hover:bg-[#2a2a2a] transition-all text-xs font-medium border border-[#2a2a2a]"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Nuevo Prompt</span>
           </button>
-          <button className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-[#f5a623] transition-colors">
-            <Code2 className="w-4 h-4" />
-          </button>
-          <Badge className="bg-[#f5a623]/10 text-[#f5a623] border-[#f5a623]/20 text-[10px] hidden sm:flex">
-            <Sparkles className="w-3 h-3 mr-1" />
-            MVP
-          </Badge>
         </div>
       </div>
     </header>

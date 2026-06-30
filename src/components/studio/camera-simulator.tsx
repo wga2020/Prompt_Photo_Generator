@@ -75,7 +75,7 @@ export function CameraSimulator({ config, updateConfig }: Props) {
                 >
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <p className="text-xs font-bold text-white">{l.focal}mm</p>
+                      <p className="text-xs font-bold text-white">{l.focal}</p>
                       <span className="text-[9px] text-[#f5a623] font-semibold">{lensTypeTags[l.id] || l.name}</span>
                     </div>
                     <p className="text-[9px] text-white/25 mt-0.5">{l.idealFor}</p>

@@ -33,8 +33,14 @@ export function generatePrompt(config: StudioConfig): string {
   prompt = prompt.replace(/shot on [^,]+/g, '');
   prompt = prompt.replace(/, ,/g, ',');
 
-  if (camera && lens) {
-    prompt = `${prompt.trim().replace(/,+$/, '')}, shot on ${camera.name} with ${lens.focal} lens`;
+  if (camera || lens) {
+    if (camera && lens) {
+      prompt = `${prompt.trim().replace(/,+$/, '')}, shot on ${camera.name} with ${lens.focal} lens`;
+    } else if (camera) {
+      prompt = `${prompt.trim().replace(/,+$/, '')}, shot on ${camera.name}`;
+    } else if (lens) {
+      prompt = `${prompt.trim().replace(/,+$/, '')}, ${lens.focal} lens`;
+    }
   }
 
   prompt = prompt.replace(/(natural window light|softbox studio lighting|Rembrandt lighting|golden hour lighting|soft diffused daylight|butterfly lighting|split lighting|moody low-key lighting|neon lighting|low key lighting|cinematic lighting|ambient blue lighting|warm natural window light|soft natural window light|warm cinematic lighting|stage spotlight|dramatic cinematic)[^,)]*/gi, '');
