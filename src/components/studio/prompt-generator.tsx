@@ -75,7 +75,7 @@ function ModuleShell({ num, title, desc, children }: { num: string; title: strin
       className="module-card rounded-xl p-6 scroll-mt-20 border border-[#1a1a1a]"
     >
       <div className="flex items-start gap-4 mb-5">
-        <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#f5a623]/10 text-[#f5a623] font-bold text-xs font-mono shrink-0">
+        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#141414] border border-[#f5a623]/30 text-[#f5a623] font-bold text-xs font-mono shrink-0">
           {num}
         </span>
         <div className="min-w-0">

@@ -44,7 +44,7 @@ export function PoseDirector({ config, updateConfig }: Props) {
     >
       {/* Header */}
       <div className="flex items-start gap-4 mb-2">
-        <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#f5a623]/10 text-[#f5a623] font-bold text-xs font-mono shrink-0">
+        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#141414] border border-[#f5a623]/30 text-[#f5a623] font-bold text-xs font-mono shrink-0">
           05
         </span>
         <div className="min-w-0">
