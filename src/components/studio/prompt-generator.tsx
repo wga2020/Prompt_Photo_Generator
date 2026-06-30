@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { User, Briefcase, Shirt, MapPin, Smile, Palette, Gauge, StickyNote, Camera, Sparkles, Check } from 'lucide-react';
 import { photoTypes, ageRanges, professions, environments, expressions, moods, qualities, styles } from '@/lib/studio/data';
 import type { StudioConfig } from '@/lib/studio/types';
+import { ModuleHeader } from './module-header';
 
 interface Props {
   config: StudioConfig;
@@ -74,15 +75,7 @@ function ModuleShell({ num, title, desc, children }: { num: string; title: strin
       viewport={{ once: true }}
       className="module-card rounded-xl p-6 scroll-mt-20 border border-[#1a1a1a]"
     >
-      <div className="flex items-start gap-4 mb-5">
-        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#141414] border border-[#f5a623]/30 text-[#f5a623] font-bold text-xs font-mono shrink-0">
-          {num}
-        </span>
-        <div className="min-w-0">
-          <h3 className="text-base font-bold text-white leading-tight">{title}</h3>
-          {desc && <p className="text-xs text-white/30 mt-1 leading-relaxed">{desc}</p>}
-        </div>
-      </div>
+      <ModuleHeader num={num} title={title} desc={desc} />
       {children}
     </motion.div>
   );

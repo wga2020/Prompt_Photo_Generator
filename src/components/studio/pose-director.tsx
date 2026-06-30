@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { PersonStanding } from 'lucide-react';
 import { poses } from '@/lib/studio/data';
 import type { StudioConfig } from '@/lib/studio/types';
+import { ModuleHeader } from './module-header';
 
 interface Props {
   config: StudioConfig;
@@ -43,17 +44,11 @@ export function PoseDirector({ config, updateConfig }: Props) {
       className="module-card rounded-xl p-6 scroll-mt-20 border border-[#1a1a1a]"
     >
       {/* Header */}
-      <div className="flex items-start gap-4 mb-2">
-        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#141414] border border-[#f5a623]/30 text-[#f5a623] font-bold text-xs font-mono shrink-0">
-          05
-        </span>
-        <div className="min-w-0">
-          <h3 className="text-base font-bold text-white leading-tight">Director de Pose</h3>
-          <p className="text-xs text-white/30 mt-1 leading-relaxed">
-            Cada pose transmite una intención. Elige la que mejor refuerce tu mensaje.
-          </p>
-        </div>
-      </div>
+      <ModuleHeader
+        num="05"
+        title="Director de Pose"
+        desc="Cada pose transmite una intención. Elige la que mejor refuerce tu mensaje."
+      />
 
       {groups.map((group) => (
         <div key={group.label} className="mb-4 last:mb-0">

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import type { StudioConfig } from '@/lib/studio/types';
+import { ModuleHeader } from './module-header';
 
 interface Props {
   config: StudioConfig;
@@ -73,17 +74,11 @@ export function PromptOptimizer({ config, optimizedPrompt, setOptimizedPrompt }:
       className="module-card rounded-xl p-6 scroll-mt-20 border border-[#1a1a1a]"
     >
       {/* Header */}
-      <div className="flex items-start gap-4 mb-5">
-        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#141414] border border-[#f5a623]/30 text-[#f5a623] font-bold text-xs font-mono shrink-0">
-          06
-        </span>
-        <div className="min-w-0">
-          <h3 className="text-base font-bold text-white leading-tight">Optimizador de Prompts IA</h3>
-          <p className="text-xs text-white/30 mt-1 leading-relaxed">
-            Convierte una idea simple en un prompt profesional ultra-detallado.
-          </p>
-        </div>
-      </div>
+      <ModuleHeader
+        num="06"
+        title="Optimizador de Prompts IA"
+        desc="Convierte una idea simple en un prompt profesional ultra-detallado."
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Left Column: Input and options */}

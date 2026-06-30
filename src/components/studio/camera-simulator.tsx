@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Camera, Layers, Aperture } from 'lucide-react';
 import { cameras, lenses, cameraEffects } from '@/lib/studio/data';
 import type { StudioConfig } from '@/lib/studio/types';
+import { ModuleHeader } from './module-header';
 
 interface Props {
   config: StudioConfig;
@@ -27,17 +28,11 @@ export function CameraSimulator({ config, updateConfig }: Props) {
       className="module-card rounded-xl p-6 scroll-mt-20 border border-[#1a1a1a]"
     >
       {/* Header */}
-      <div className="flex items-start gap-4 mb-5">
-        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#141414] border border-[#f5a623]/30 text-[#f5a623] font-bold text-xs font-mono shrink-0">
-          03
-        </span>
-        <div className="min-w-0">
-          <h3 className="text-base font-bold text-white leading-tight">Simulador de Cámara</h3>
-          <p className="text-xs text-white/30 mt-1 leading-relaxed">
-            Selecciona cámaras, lentes y efectos reales para un look profesional.
-          </p>
-        </div>
-      </div>
+      <ModuleHeader
+        num="03"
+        title="Simulador de Cámara"
+        desc="Selecciona cámaras, lentes y efectos reales para un look profesional."
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {/* Cámaras */}

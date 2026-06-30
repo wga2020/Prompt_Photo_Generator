@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { toast } from 'sonner';
 import type { ImageAnalysis } from '@/lib/studio/types';
+import { ModuleHeader } from './module-header';
 
 interface Props {
   onAnalysisComplete: (analysis: ImageAnalysis) => void;
@@ -79,17 +80,11 @@ export function ImageAnalyzer({ onAnalysisComplete }: Props) {
       className="module-card rounded-xl p-6 scroll-mt-20 border border-[#1a1a1a]"
     >
       {/* Header */}
-      <div className="flex items-start gap-4 mb-5">
-        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#141414] border border-[#f5a623]/30 text-[#f5a623] font-bold text-xs font-mono shrink-0">
-          02
-        </span>
-        <div className="min-w-0">
-          <h3 className="text-base font-bold text-white leading-tight">Analizador de Imagen de Referencia</h3>
-          <p className="text-xs text-white/30 mt-1 leading-relaxed">
-            Sube una foto y la IA extraerá edad, rasgos, vestuario, ángulo, luz y fondo para preservar la identidad.
-          </p>
-        </div>
-      </div>
+      <ModuleHeader
+        num="02"
+        title="Analizador de Imagen de Referencia"
+        desc="Sube una foto y la IA extraerá edad, rasgos, vestuario, ángulo, luz y fondo para preservar la identidad."
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Left Column: Image Upload */}
